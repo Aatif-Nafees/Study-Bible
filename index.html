@@ -100,10 +100,11 @@ h1{font-size:clamp(20px,5vw,32px);font-weight:400;line-height:1.2;margin-bottom:
   <div class="tabs">
     <button class="tb on" onclick="go(0)">Overview</button>
     <button class="tb" onclick="go(1)">Credentials</button>
-    <button class="tb" onclick="go(2)">Month by Month</button>
-    <button class="tb" onclick="go(3)">Daily Schedule</button>
-    <button class="tb" onclick="go(4)">Daily Tools</button>
-    <button class="tb" onclick="go(5)">Endgame</button>
+    <button class="tb" onclick="go(2)">Gap Sprint</button>
+    <button class="tb" onclick="go(3)">Month by Month</button>
+    <button class="tb" onclick="go(4)">Daily Schedule</button>
+    <button class="tb" onclick="go(5)">Daily Tools</button>
+    <button class="tb" onclick="go(6)">Endgame</button>
   </div>
 </div>
 
@@ -135,11 +136,13 @@ h1{font-size:clamp(20px,5vw,32px);font-weight:400;line-height:1.2;margin-bottom:
     <div style="font-size:15px;margin-bottom:12px">One specific tool. Four milestones. The portfolio anchor that earns the interview.</div>
     <div style="display:grid;gap:7px">
       <div style="display:flex;gap:12px;padding:9px 13px;background:rgba(255,255,255,0.03);border-radius:8px"><div style="font-size:10px;color:var(--blu);font-family:monospace;min-width:78px;padding-top:1px">v0 · Month 4</div><div style="font-size:12px;color:var(--mut);line-height:1.6">Python script. Calls Claude API. Takes prospect company → outputs personalised outreach message.</div></div>
-      <div style="display:flex;gap:12px;padding:9px 13px;background:rgba(255,255,255,0.03);border-radius:8px"><div style="font-size:10px;color:var(--blu);font-family:monospace;min-width:78px;padding-top:1px">v1 · Month 6</div><div style="font-size:12px;color:var(--mut);line-height:1.6">Python backend deployed to GitHub with README. Real data in, real output out. Public URL.</div></div>
-      <div style="display:flex;gap:12px;padding:9px 13px;background:rgba(255,255,255,0.03);border-radius:8px"><div style="font-size:10px;color:var(--blu);font-family:monospace;min-width:78px;padding-top:1px">v2 · Month 8</div><div style="font-size:12px;color:var(--mut);line-height:1.6">Flask UI layer. Demonstrable to non-technical hiring managers in interviews.</div></div>
-      <div style="display:flex;gap:12px;padding:9px 13px;background:rgba(255,255,255,0.03);border-radius:8px"><div style="font-size:10px;color:var(--blu);font-family:monospace;min-width:78px;padding-top:1px">Demo · Month 9</div><div style="font-size:12px;color:var(--mut);line-height:1.6">3-minute screen recording. Published on LinkedIn. The primary portfolio anchor.</div></div>
+      <div style="display:flex;gap:12px;padding:9px 13px;background:rgba(255,255,255,0.03);border-radius:8px"><div style="font-size:10px;color:var(--blu);font-family:monospace;min-width:78px;padding-top:1px">v1 · Month 6</div><div style="font-size:12px;color:var(--mut);line-height:1.6">Agent deployed to GitHub with README. The model chooses among at least 3 tools, has a decision branch, and logs every step.</div></div>
+      <div style="display:flex;gap:12px;padding:9px 13px;background:rgba(255,255,255,0.03);border-radius:8px"><div style="font-size:10px;color:var(--blu);font-family:monospace;min-width:78px;padding-top:1px">v2 · Month 8</div><div style="font-size:12px;color:var(--mut);line-height:1.6">Flask UI layer that shows the agent step trace. Demonstrable to non-technical hiring managers.</div></div>
+      <div style="display:flex;gap:12px;padding:9px 13px;background:rgba(255,255,255,0.03);border-radius:8px"><div style="font-size:10px;color:var(--blu);font-family:monospace;min-width:78px;padding-top:1px">Demo · Month 9</div><div style="font-size:12px;color:var(--mut);line-height:1.6">3-minute screen recording showing the agent choosing tools and one handled failure. Published on LinkedIn.</div></div>
     </div>
   </div>
+
+  <div class="card tl"><div class="slbl" style="color:var(--teal)">New · Gap Sprint</div><div style="font-size:15px;margin-bottom:7px">11 free courses and 14 campaigns to run marketing end to end</div><p style="color:var(--mut);font-size:13px;line-height:1.7;margin-bottom:10px">Covers paid ads, measurement, email, AI images and video, technical SEO and B2C retention.</p><button class="done-btn" onclick="go(2);window.scrollTo(0,0)">Open Gap Sprint</button></div>
 
   <div class="card ol"><div class="slbl" style="color:var(--org)">Updated · IITM on Priority</div><div style="font-size:15px;margin-bottom:7px">Qualifier prep Month 3 · Exam Month 6–7 · Enrol Month 8–9</div><p style="color:var(--mut);font-size:13px;line-height:1.7">MBA ends Month 3. Qualifier prep begins on Sundays immediately. Three months of focused Sunday study clears it. Dubai exam centres confirmed: Dubai, Sharjah, Abu Dhabi — no disruption on Year 3 move.</p></div>
 
@@ -175,14 +178,34 @@ h1{font-size:clamp(20px,5vw,32px);font-weight:400;line-height:1.2;margin-bottom:
   <div id="creds-container"></div>
 </div>
 
-<!-- ════ MONTH BY MONTH ════ -->
+<!-- ════ GAP SPRINT ════ -->
 <div class="panel" id="p2">
+  <div class="card tl" style="border-left:3px solid var(--teal)">
+    <div class="slbl" style="color:var(--teal)">Gap Sprint · One-Person Marketing Team</div>
+    <div style="font-size:15px;margin-bottom:8px">11 free courses, about 30 hours. Then 14 campaigns that turn theory into skill.</div>
+    <p style="color:var(--mut);font-size:13px;line-height:1.7">This is a sprint, not 11 more credentials, so it has its own progress count. Study in the evening slot, about 7.5 hrs/week. Course hours are estimates. Launch campaign 1 right after course 3. Add no new courses until campaigns 1 to 6 are done. Keep weekly Python and the AI-GTM Intelligence Tool running on Saturdays.</p>
+  </div>
+  <div class="card" style="background:rgba(52,211,153,0.04);border-color:rgba(52,211,153,0.2)">
+    <div class="grid2">
+      <div><div style="font-size:10px;color:var(--grn);font-family:monospace;letter-spacing:2px;margin-bottom:4px">COURSES</div><div style="font-size:18px;color:var(--grn);font-family:monospace" id="sp-count">0/11</div></div>
+      <div><div style="font-size:10px;color:var(--grn);font-family:monospace;letter-spacing:2px;margin-bottom:4px">CAMPAIGNS</div><div style="font-size:18px;color:var(--grn);font-family:monospace" id="cmp-count">0/14</div></div>
+    </div>
+  </div>
+  <div class="slbl" style="margin-top:22px">Courses · In This Order</div>
+  <div id="sprint-container"></div>
+  <div class="slbl" style="margin-top:26px">Campaigns · Where the Skill Comes From</div>
+  <p style="font-size:13px;color:var(--mut);line-height:1.7;margin-bottom:14px">Run one at a time, two at most. Before launch, write the goal, audience, budget and the number that means success. Afterwards, log spend, result, hours and one lesson. A campaign counts as done only when its result is written down, even if the result was bad.</p>
+  <div id="campaigns-container"></div>
+</div>
+
+<!-- ════ MONTH BY MONTH ════ -->
+<div class="panel" id="p3">
   <p style="font-size:13px;color:var(--mut);margin-bottom:16px;line-height:1.7">Tap any month to expand. Morning: AI build + learning (1.5 hrs). Evening: application + portfolio output (1.5 hrs). Saturday: CS50 / projects (5 hrs). Sunday: IITM prep from Month 3 (5 hrs). Click ✓ Done to mark phase complete.</p>
   <div id="months-container"></div>
 </div>
 
 <!-- ════ DAILY SCHEDULE ════ -->
-<div class="panel" id="p3">
+<div class="panel" id="p4">
   <div class="card" style="border-left:3px solid var(--blu);margin-bottom:12px">
     <div style="display:flex;gap:9px;align-items:center;margin-bottom:7px"><span style="color:var(--blu);font-size:16px">◐</span><span style="font-family:monospace;font-size:13px;color:var(--blu)">Morning · 1.5 hrs</span></div>
     <div style="font-size:12px;color:var(--dim);font-style:italic;margin-bottom:11px">No distractions. Close everything. Structured learning only.</div>
@@ -218,13 +241,14 @@ h1{font-size:clamp(20px,5vw,32px);font-weight:400;line-height:1.2;margin-bottom:
 </div>
 
 <!-- ════ DAILY TOOLS ════ -->
-<div class="panel" id="p4">
+<div class="panel" id="p5">
   <p style="font-size:13px;color:var(--mut);margin-bottom:18px;line-height:1.7">Tools that add value at Quarks immediately — before you've earned a single cert. Use these daily from Week 1. They build the habit of being a high-output, AI-augmented operator.</p>
+  <div class="card tl"><div class="slbl" style="color:var(--teal)">Core Six · Go Deep on These</div><div style="font-size:15px;margin-bottom:7px">Claude · Make.com · Clay · Runway · HeyGen · CapCut</div><p style="color:var(--mut);font-size:13px;line-height:1.7">Use everything else only when a job needs it. Tools change, so learn the workflow: brief, generate, check, publish, measure.</p></div>
   <div id="tools-container"></div>
 </div>
 
 <!-- ════ ENDGAME ════ -->
-<div class="panel" id="p5">
+<div class="panel" id="p6">
 
   <div class="card" style="margin-bottom:16px">
     <div class="slbl">Income Trajectory · 12-Month Plan</div>
@@ -299,8 +323,9 @@ h1{font-size:clamp(20px,5vw,32px);font-weight:400;line-height:1.2;margin-bottom:
 
 <script>
 /* ── STATE ── */
-const S=JSON.parse(localStorage.getItem('sb-v2')||'{}');
-const save=()=>localStorage.setItem('sb-v2',JSON.stringify(S));
+let S={};
+try{S=JSON.parse(localStorage.getItem('sb-v2')||'{}')||{};}catch(e){/* storage blocked, e.g. sandboxed preview */}
+const save=()=>{try{localStorage.setItem('sb-v2',JSON.stringify(S));}catch(e){}};
 const toggle=k=>{S[k]=!S[k];save();refresh();};
 
 /* ── DATA ── */
@@ -318,7 +343,7 @@ const CREDS=[
   {id:'hs-sales',name:'HubSpot Sales Software',brand:'HubSpot Academy',cost:'Free',when:'Month 2–3',tag:'FREE',tc:'#3ECFCF',stars:3,free:true,teaches:'Deals · Sales sequences · Meetings tool · Pipeline management',why:'Rounds out the HubSpot story to the full revenue picture. Relevant to BD work at Quarks right now.',res:[{l:'HubSpot Academy',u:'https://academy.hubspot.com/courses/hubspot-sales-software'}]},
   {id:'prompt-eng',name:'Prompt Engineering for Developers',brand:'DeepLearning.AI',cost:'Free',when:'Month 2–3',tag:'AI BUILD',tc:'#60A5FA',stars:4,free:true,teaches:'Prompt design · Chain-of-thought · System prompts · Few-shot learning · Output control',why:'Prompt engineering as a structured craft, not improvisation. Makes Claude API outputs reliable enough to integrate into production GTM workflows.',res:[{l:'DeepLearning.AI Course',u:'https://learn.deeplearning.ai/courses/chatgpt-prompt-eng'},{l:'All DeepLearning.AI courses',u:'https://learn.deeplearning.ai'},{l:'Anthropic Prompt Library',u:'https://docs.anthropic.com/en/prompt-library/library'}]},
   {id:'make',name:'Make.com Automation Fundamentals',brand:'Make Academy',cost:'Free',when:'Month 3–4',tag:'AI TOOLS',tc:'#C084FC',stars:2,free:true,teaches:'No-code automation · Webhooks · API integrations · Scenario building',why:'No-code automation is the GTM Engineer\'s superpower. Use Zapier for simple, Make.com for complex multi-step workflows.',res:[{l:'Make Academy',u:'https://academy.make.com'},{l:'Make.com (tool)',u:'https://make.com'}]},
-  {id:'building-claude',name:'Building with the Claude API',brand:'Anthropic',cost:'Free',when:'Month 3–4 — ANCHOR',tag:'AI BUILD',tc:'#60A5FA',stars:5,free:true,teaches:'Multi-turn conversations · Tool use · Streaming · Agent design · System prompt architecture · RAG basics',why:'MOVED from "Optional Month 7–8" to Phase 1 anchor. The most important technical course in this plan. Where you go from calling the API to designing AI systems.',res:[{l:'Anthropic Learn',u:'https://learn.anthropic.com'},{l:'Anthropic Cookbook',u:'https://github.com/anthropics/anthropic-cookbook'},{l:'Claude API Docs',u:'https://docs.anthropic.com'}]},
+  {id:'building-claude',name:'Building with the Claude API',brand:'Anthropic',cost:'Free',when:'Month 3–4 — ANCHOR',tag:'AI BUILD',tc:'#60A5FA',stars:5,free:true,teaches:'Tool use · Agent loops · MCP · RAG · Prompt engineering',why:'MOVED from "Optional Month 7–8" to Phase 1 anchor. The most important technical course in this plan. Where you go from calling the API to designing AI systems. The Agents module is where you first practise building agents.',res:[{l:'Course: Building with the Claude API',u:'https://academy.claude.com/courses/building-with-the-claude-api'},{l:'Introduction to MCP',u:'https://anthropic.skilljar.com/'},{l:'Anthropic Cookbook',u:'https://github.com/anthropics/anthropic-cookbook'},{l:'Claude API Docs',u:'https://docs.anthropic.com'}]},
   {id:'zapier',name:'Zapier Certification',brand:'Zapier Learn',cost:'Free',when:'Month 3–4',tag:'FREE',tc:'#3ECFCF',stars:3,free:true,teaches:'No-code automation · Single-step workflows · App integrations · Triggers and actions',why:'Two automation certs (Zapier + Make.com) signals genuine automation competency. Zapier for simple, Make.com for complex.',res:[{l:'Zapier Learn',u:'https://learn.zapier.com'},{l:'Zapier (tool)',u:'https://zapier.com'}]},
   {id:'cs50',name:'CS50: Introduction to Computer Science',brand:'Harvard × edX',cost:'Free',when:'Month 3–8 · Saturdays',tag:'FOUNDATION',tc:'#818CF8',stars:4,free:true,teaches:'C language · Memory · Data structures · Algorithms · Python · SQL · Web basics · Flask',why:'Harvard\'s CS foundation. Flask (Week 9) gives you enough to deploy a web endpoint for the AI-GTM portfolio tool. Signals genuine technical rigor.',res:[{l:'CS50x Course',u:'https://cs50.harvard.edu/x/'},{l:'CS50 IDE',u:'https://cs50.dev'}]},
   {id:'langchain',name:'LangChain for LLM Application Dev',brand:'DeepLearning.AI',cost:'Free',when:'Month 4–5',tag:'AI BUILD',tc:'#60A5FA',stars:4,free:true,teaches:'Chains · Agents · Memory · RAG basics · Tool integration · LLM orchestration',why:'Agent architecture literacy. You don\'t need to ship production LangChain apps — you need to understand how AI agents are structured to design GTM intelligence systems architecturally.',res:[{l:'DeepLearning.AI — LangChain',u:'https://learn.deeplearning.ai/courses/langchain'},{l:'LangChain docs',u:'https://python.langchain.com/docs/get_started/introduction'}]},
@@ -334,10 +359,10 @@ const CREDS=[
 
 const MONTHS=[
   {id:'m1',range:'Month 1–2',phase:'Phase 1',col:'#E8C547',focus:'AI-Native Foundation · Python starts Month 1 · First Claude API call · Looker Studio live',morning:['Week 1: Claude API Quickstart — read docs, make first working API call in Python. The technical anchor of the entire plan.','Week 1: Claude 101 + AI Fluency (2 hrs) — do immediately after the API quickstart.','CS50P (Python): Begin Month 1 on Replit — variables, functions, loops, file I/O. 45 min/day. Do not wait until Month 5.','Google Data Analytics Certificate begins — Foundations module. 30 min/day alongside Python.','Week 1–2: HubSpot Inbound Marketing cert (4–5 hrs) → immediately followed by Marketing Hub cert.','Clay GTM Fundamentals cert — 2–3 weeks. Direct recruiter signal.','Google Looker Studio cert — 2–3 hours. Build a live Quarks dashboard immediately after.'],evening:['Set up: VS Code, Python locally, GitHub account. Push first CS50P exercise to GitHub. Start the daily commit habit now.','Advanced Excel: XLOOKUP → Pivot Tables → Power Query. Apply to real Quarks data the same day.','Build first Quarks Looker Studio dashboard — connect GA4 and Search Console. Share live URL with leadership this week.','LinkedIn: Update headline. Write and publish first post — "1 thing I learned about GTM today."','Apollo.io: Create free account. Build first Quarks BD prospecting list using 50 free export credits.','Loom: Record 2-minute walkthrough of the Looker Studio dashboard you built. First portfolio artefact.'],sat:'No CS50 yet — use Saturday for deep CS50P Python sessions (3 hrs) + Looker Studio/Excel projects (2 hrs).',sun:null,win:'First Claude API call made ✦ Python running locally ✦ GitHub profile live ✦ HubSpot Inbound + Clay + Looker Studio certified ✦ Marketing Hub cert done ✦ First Quarks dashboard built and shared'},
-  {id:'m3',range:'Month 3–4',phase:'Phase 1',col:'#E8C547',focus:'Building with Claude API — ANCHOR · Prompt Engineering · Portfolio v0 ships · CS50 begins',morning:['Building with the Claude API (Anthropic) — complete this month. Morning anchor. Not optional.','CS50P: Functions, APIs, file I/O, exceptions. Start calling external APIs in Python.','Prompt Engineering for Developers (DeepLearning.AI) — complete in 2 weeks.','HubSpot Operations Hub + HubSpot Sales Software — close both this month.','Google Data Analytics: Ask Questions + Prepare Data modules. SQL deepens.','Portfolio Project v0: AI-GTM Intelligence Tool — Python script that takes a prospect name and outputs personalised outreach via Claude API. Functional by end of Month 4.'],evening:['Make.com Automation Fundamentals cert — build a scenario connecting Claude API output to Google Sheets.','Zapier Certification — 2–3 hours. Close it fast.','First end-to-end AI-GTM automation: Claude API + Make.com workflow.','Salesforce Trailhead: create free Developer Org, start Admin Beginner trail.','3 LinkedIn posts/week. Document what you\'re building — real outputs, real problems solved.'],sat:'CS50 Week 1–4 begins. Lecture + problem set. 3–4 hrs. C language, memory basics. Commit CS50 code to GitHub.',sun:'MBA ends Month 3. IITM qualifier prep begins. Month 3–4 focus: Mathematics — functions, sequences, calculus basics, matrices. Khan Academy Math (khanacademy.org/math) + NCERT Class 11–12 (ncert.nic.in). 3 hrs.',win:'Building with Claude API cert done ✦ Prompt Engineering cert done ✦ Make.com + Zapier done ✦ Ops Hub + Sales Hub done ✦ CS50 started ✦ Portfolio v0 working'},
-  {id:'m5',range:'Month 5–6',phase:'Phase 2',col:'#3ECFCF',focus:'LangChain + agent literacy · Google cert done · GA4 · Portfolio v1 deployed to GitHub',morning:['LangChain for LLM Application Dev (DeepLearning.AI) — complete. Agent architecture literacy.','Google Data Analytics Certificate — final modules (Analyse, Share, Act + Capstone). Target completion Month 6.','GA4 / GAIQ certification — Month 5. 2–3 weeks.','Apollo.io Certification — close it if not done Month 4.','Python intermediate: requests library, JSON handling, error handling, environment variables.'],evening:['Portfolio Project v1: Python backend deployed to GitHub with README. Public URL.','One end-to-end automation for Quarks using Python + Claude API + Make.com. Document it with Loom.','LinkedIn: publish portfolio case study — real input, real output, real problem solved. Screenshots.','Salesforce Trailhead Admin trail continues.'],sat:'CS50 Weeks 5–8 — data structures, SQL, web basics. Mid-run. Commit all problem sets to GitHub.',sun:'IITM qualifier prep: Statistics (Month 5) — distributions, variance, hypothesis. Khan Academy Statistics. Then Computational Thinking (Month 6). IITM official prep material at study.iitm.ac.in. Month 6–7: Appear for qualifier exam.',win:'Google Data Analytics cert earned ✦ LangChain cert done ✦ GA4 cert done ✦ Apollo cert done ✦ Portfolio v1 deployed on GitHub ✦ CS50 halfway done'},
-  {id:'m7',range:'Month 7–8',phase:'Phase 2',col:'#3ECFCF',focus:'Python deepens · Portfolio v2 with Flask UI · CS50 completes · IITM qualifier exam · JS basics',morning:['Python: pandas — clean, merge, analyse marketing CSVs. Build a lead scoring script.','Python + Flask (CS50 Week 9): build a simple web endpoint hosting the AI-GTM tool.','Portfolio v2: add a Flask UI so the tool is demonstrable to non-technical hiring managers.','JavaScript basics: variables, functions, DOM, fetch API. Foundation for GTM tags and vibe coding.'],evening:['Microsoft Learn: begin Power BI learning path — PL-300 prep starts lightly.','Build a live Power BI marketing dashboard for Quarks — Portfolio Project 2.','Salesforce Trailhead: complete Admin trail, move to Marketing Cloud Basics.','Record and post a 1-minute demo of the AI-GTM Intelligence Tool on LinkedIn.'],sat:'CS50 Weeks 9–10 + Final Project. Build around a marketing data problem using Flask + Python + Claude API. This IS Portfolio Project 2B.',sun:'Month 7: Appear for IITM BS Qualifier Exam at study.iitm.ac.in. If cleared — enrol for Month 8–9 batch. Month 8+: Begin IITM Foundation coursework — Statistics for Data Science module.',win:'CS50 completed ✦ Portfolio v2 with UI live ✦ Python automation shipped ✦ JS basics done ✦ IITM qualifier cleared ✦ IITM enrolled'},
-  {id:'m9',range:'Month 9–10',phase:'Phase 3',col:'#E85D47',focus:'Salesforce Admin exam · dbt Fundamentals · Portfolio demo video · Active job hunt begins',morning:['Salesforce Admin exam prep — Focus on Force practice tests. 1 hour daily. No exceptions.','Appear for Salesforce Certified Administrator exam (~₹16,000). Book it by Month 9 Week 1.','dbt Fundamentals cert (courses.getdbt.com) — 3–4 hours. Close alongside SF Admin prep.','Advanced Python: CRM API integrations, lead scoring scripts, attribution modelling.'],evening:['Portfolio demo video: record a clean 3-minute screen recording of the AI-GTM Intelligence Tool working. Publish on LinkedIn.','Document every quantified GTM outcome at Quarks — MQLs, pipeline influenced, campaigns shipped. Numbers only.','Rewrite LinkedIn About section with new identity, all credentials, and portfolio link.','Begin Microsoft Learn Power BI Data Analyst path for PL-300 prep.'],sat:'Build one real web app using Bolt.new or v0 — a GTM dashboard or lead scoring tool. AI generates, you review every line. Portfolio Project 3.',sun:'IITM Foundation coursework — Statistics for Data Science + Computational Thinking. These reinforce Python and SQL tracks.',win:'Salesforce Admin Certified ✦ dbt cert done ✦ Portfolio demo video live ✦ IITM Foundation underway ✦ Resume updated ✦ Job hunt pipeline built'},
+  {id:'m3',range:'Month 3–4',phase:'Phase 1',col:'#E8C547',focus:'Building with Claude API — ANCHOR · Prompt Engineering · Portfolio v0 ships · CS50 begins',morning:['Building with the Claude API (Anthropic) — complete this month. Morning anchor. Not optional.','CS50P: Functions, APIs, file I/O, exceptions. Start calling external APIs in Python.','Prompt Engineering for Developers (DeepLearning.AI) — complete in 2 weeks.','HubSpot Operations Hub + HubSpot Sales Software — close both this month.','Google Data Analytics: Ask Questions + Prepare Data modules. SQL deepens.','Portfolio Project v0: AI-GTM Intelligence Tool — Python script that takes a prospect name and outputs personalised outreach via Claude API. Functional by end of Month 4.','Finish the Agents module, then build a 3-tool agent loop in Python (enrich prospect, score fit, draft opener) with a max-steps cap and a run log.'],evening:['Make.com Automation Fundamentals cert — build a scenario connecting Claude API output to Google Sheets.','Zapier Certification — 2–3 hours. Close it fast.','First end-to-end AI-GTM automation: Claude API + Make.com workflow.','Salesforce Trailhead: create free Developer Org, start Admin Beginner trail.','3 LinkedIn posts/week. Document what you\'re building — real outputs, real problems solved.'],sat:'CS50 Week 1–4 begins. Lecture + problem set. 3–4 hrs. C language, memory basics. Commit CS50 code to GitHub.',sun:'MBA ends Month 3. IITM qualifier prep begins. Month 3–4 focus: Mathematics — functions, sequences, calculus basics, matrices. Khan Academy Math (khanacademy.org/math) + NCERT Class 11–12 (ncert.nic.in). 3 hrs.',win:'Building with Claude API cert done ✦ Prompt Engineering cert done ✦ Make.com + Zapier done ✦ Ops Hub + Sales Hub done ✦ CS50 started ✦ Portfolio v0 working'},
+  {id:'m5',range:'Month 5–6',phase:'Phase 2',col:'#3ECFCF',focus:'LangChain + agent literacy · Google cert done · GA4 · Portfolio v1 deployed to GitHub',morning:['LangChain for LLM Application Dev (DeepLearning.AI) — complete. Rebuild one step of the Month 4 agent in LangChain and note what the framework adds or hides.','Google Data Analytics Certificate — final modules (Analyse, Share, Act + Capstone). Target completion Month 6.','GA4 / GAIQ certification — Month 5. 2–3 weeks.','Apollo.io Certification — close it if not done Month 4.','Python intermediate: requests library, JSON handling, error handling, environment variables.'],evening:['Portfolio Project v1: agent deployed to GitHub with README. At least 3 tools, one decision branch, a step-by-step log for every run.','One end-to-end automation for Quarks using Python + Claude API + Make.com. Document it with Loom.','LinkedIn: publish portfolio case study — real input, real output, real problem solved. Screenshots.','Salesforce Trailhead Admin trail continues.'],sat:'CS50 Weeks 5–8 — data structures, SQL, web basics. Mid-run. Commit all problem sets to GitHub.',sun:'IITM qualifier prep: Statistics (Month 5) — distributions, variance, hypothesis. Khan Academy Statistics. Then Computational Thinking (Month 6). IITM official prep material at study.iitm.ac.in. Month 6–7: Appear for qualifier exam.',win:'Google Data Analytics cert earned ✦ LangChain cert done ✦ GA4 cert done ✦ Apollo cert done ✦ Portfolio v1 deployed on GitHub ✦ CS50 halfway done'},
+  {id:'m7',range:'Month 7–8',phase:'Phase 2',col:'#3ECFCF',focus:'Python deepens · Portfolio v2 with Flask UI · CS50 completes · IITM qualifier exam · JS basics',morning:['Python: pandas — clean, merge, analyse marketing CSVs. Build a lead scoring script.','Python + Flask (CS50 Week 9): build a simple web endpoint hosting the AI-GTM tool.','Portfolio v2: add a Flask UI that shows the agent step trace, so the tool is demonstrable to non-technical hiring managers.','JavaScript basics: variables, functions, DOM, fetch API. Foundation for GTM tags and vibe coding.'],evening:['Microsoft Learn: begin Power BI learning path — PL-300 prep starts lightly.','Build a live Power BI marketing dashboard for Quarks — Portfolio Project 2.','Salesforce Trailhead: complete Admin trail, move to Marketing Cloud Basics.','Record and post a 1-minute demo of the AI-GTM Intelligence Tool on LinkedIn.'],sat:'CS50 Weeks 9–10 + Final Project. Build around a marketing data problem using Flask + Python + Claude API. This IS Portfolio Project 2B.',sun:'Month 7: Appear for IITM BS Qualifier Exam at study.iitm.ac.in. If cleared — enrol for Month 8–9 batch. Month 8+: Begin IITM Foundation coursework — Statistics for Data Science module.',win:'CS50 completed ✦ Portfolio v2 with UI live ✦ Python automation shipped ✦ JS basics done ✦ IITM qualifier cleared ✦ IITM enrolled'},
+  {id:'m9',range:'Month 9–10',phase:'Phase 3',col:'#E85D47',focus:'Salesforce Admin exam · dbt Fundamentals · Portfolio demo video · Active job hunt begins',morning:['Salesforce Admin exam prep — Focus on Force practice tests. 1 hour daily. No exceptions.','Appear for Salesforce Certified Administrator exam (~₹16,000). Book it by Month 9 Week 1.','dbt Fundamentals cert (courses.getdbt.com) — 3–4 hours. Close alongside SF Admin prep.','Advanced Python: CRM API integrations, lead scoring scripts, attribution modelling.'],evening:['Portfolio demo video: record a clean 3-minute screen recording of the AI-GTM Intelligence Tool choosing tools and handling one failure. Publish on LinkedIn.','Document every quantified GTM outcome at Quarks — MQLs, pipeline influenced, campaigns shipped. Numbers only.','Rewrite LinkedIn About section with new identity, all credentials, and portfolio link.','Begin Microsoft Learn Power BI Data Analyst path for PL-300 prep.'],sat:'Build one real web app using Bolt.new or v0 — a GTM dashboard or lead scoring tool. AI generates, you review every line. Portfolio Project 3.',sun:'IITM Foundation coursework — Statistics for Data Science + Computational Thinking. These reinforce Python and SQL tracks.',win:'Salesforce Admin Certified ✦ dbt cert done ✦ Portfolio demo video live ✦ IITM Foundation underway ✦ Resume updated ✦ Job hunt pipeline built'},
   {id:'m11',range:'Month 11–12',phase:'Phase 3',col:'#E85D47',focus:'PL-300 exam · Full active job hunt · IITM Foundation continues · Target: ₹20–28 LPA offer',morning:['Appear for Microsoft Power BI PL-300 exam (~₹3,300). Book by Month 11 Week 1.','Advanced Python — CRM API integrations, final portfolio refinements.','Interview prep: GTM architecture case studies, AI tool demos. Practice the demo cold until effortless.'],evening:['Full LinkedIn overhaul — new headline (AI-Native GTM Systems, active from Month 9), banner, featured section.','Apply: 3–5 roles/week — GTM Engineer, AI Marketing Ops, RevOps at Adobe, SAP, Salesforce, Sprinklr, Freshworks.','Reach out to 5 people/week in target roles. NASSCOM, CII, IACC contacts for warm intros.','Negotiate: do not accept the first number.'],sat:'Complete Portfolio Project 3 + Cursor deep dive. T-shaped developer practice: write Python without AI assistance.',sun:'IITM Foundation continues — Programming in Python + Mathematics for Data Science module begins.',win:'PL-300 Certified ✦ 20+ active applications ✦ IITM Foundation running ✦ Demo video published ✦ Target: ₹20–28 LPA offer in hand'},
 ];
 
@@ -348,14 +373,21 @@ const TOOLS=[
     {n:'Airtable',d:'Relational databases for campaign calendars, event management, partner trackers. Better than Excel for multi-view project data.',u:'https://airtable.com',c:'Free tier',p:'WEEK 1'},
     {n:'Google Sheets — Advanced',d:'Master IMPORTRANGE, QUERY function, and named ranges. QUERY alone replaces most VLOOKUP complexity.',u:'https://sheets.google.com',c:'Free',p:'START NOW'},
     {n:'Mode Analytics',d:'SQL practice environment. Run queries against sample datasets. Use alongside Google Data Analytics cert.',u:'https://mode.com/sql-tutorial',c:'Free',p:'MONTH 2'},
+    {n:"Semrush",d:"SEO audits, keyword research and AI search visibility. Pair it with Screaming Frog for technical checks.",u:"https://www.semrush.com",c:"Free courses, paid tool",p:"MONTH 2"},
   ]},
   {cat:'AI-Assisted Work',col:'#C084FC',emo:'🤖',items:[
-    {n:'Claude (claude.ai)',d:'Build a personal library of reusable prompt templates for repeated Quarks tasks: LinkedIn post from brief, case study from bullets, BD email from ICP. Treat prompts like saved Excel formulas.',u:'https://claude.ai',c:'Free / Pro',p:'START NOW'},
+    {n:'Claude (claude.ai)',d:'CORE SIX. Build a personal library of reusable prompt templates for repeated Quarks tasks: LinkedIn post from brief, case study from bullets, BD email from ICP. Treat prompts like saved Excel formulas.',u:'https://claude.ai',c:'Free / Pro',p:'START NOW'},
     {n:'Perplexity AI',d:'Replace Google for research-heavy tasks: prospect research, industry reports, competitor analysis, chamber research. Cites sources, synthesises faster.',u:'https://perplexity.ai',c:'Free',p:'START NOW'},
     {n:'Gamma.app',d:'AI presentation builder. Given your Quarks deck volume, Gamma cuts first-draft time by 60–70%. Use for structure and layout, customise after.',u:'https://gamma.app',c:'Free tier',p:'WEEK 1'},
     {n:'Otter.ai',d:'Meeting transcription. Record Quarks client calls and stakeholder meetings. Produces searchable, shareable notes automatically.',u:'https://otter.ai',c:'Free tier',p:'WEEK 1'},
     {n:'Notion AI',d:'Second brain with AI layer. Career Bible notes, cert progress, LinkedIn post drafts, Quarks project documentation.',u:'https://notion.so',c:'~₹800/month',p:'OPTIONAL'},
     {n:'Napkin.ai',d:'Paste text, get visual diagrams instantly. Use for Quarks presentations and LinkedIn carousels to visualise frameworks.',u:'https://napkin.ai',c:'Free tier',p:'WEEK 2'},
+  ]},
+  {cat:'AI Creative & Video',col:'#F97316',emo:'🎬',items:[
+    {n:"Runway",d:"CORE SIX. AI images and video scenes. Use it for product visuals, B-roll and ad variants.",u:"https://runwayml.com",c:"Free tier",p:"MONTH 2"},
+    {n:"HeyGen",d:"CORE SIX. Avatar presenter videos and translation. Get written consent before you create an avatar of any real person.",u:"https://www.heygen.com",c:"Free tier",p:"MONTH 2"},
+    {n:"CapCut",d:"CORE SIX. Video editing, captions and resizing. Every AI clip gets finished here before it is published.",u:"https://www.capcut.com",c:"Free tier",p:"MONTH 2"},
+    {n:"ElevenLabs",d:"AI voiceover for product videos and ads. Clone a voice only with that person's written consent.",u:"https://elevenlabs.io",c:"Free tier",p:"MONTH 2"},
   ]},
   {cat:'Code & Build',col:'#818CF8',emo:'💻',items:[
     {n:'Replit',d:'Run Python in the browser without setup. The right environment for CS50P Weeks 1–4. Removes the setup friction that kills beginners.',u:'https://replit.com',c:'Free',p:'MONTH 1'},
@@ -365,13 +397,17 @@ const TOOLS=[
     {n:'Cursor',d:'AI-first code editor. More powerful than VS Code + Copilot for full-file edits. Use in Phase 2+ when building the portfolio tool.',u:'https://cursor.sh',c:'Free tier',p:'MONTH 5+'},
     {n:'Bolt.new',d:'AI full-stack app builder. Use for Portfolio Project 3 in Month 9. Build a GTM dashboard or lead scoring tool.',u:'https://bolt.new',c:'Free tier',p:'MONTH 9'},
     {n:'v0 by Vercel',d:'AI component generator for React UI. Use for portfolio tool frontend in Phase 2+.',u:'https://v0.dev',c:'Free tier',p:'MONTH 7+'},
+    {n:"Claude API",d:"The engine of the AI-GTM Intelligence Tool. Use it when a task needs to run repeatedly inside your own code.",u:"https://docs.anthropic.com",c:"Pay per use",p:"START NOW"},
+    {n:"LangChain",d:"Framework for LLM apps and agents. Use it to rebuild one step of your own agent, not as the starting point.",u:"https://python.langchain.com",c:"Free, open source",p:"MONTH 5+"},
   ]},
   {cat:'GTM & Outreach',col:'#34D399',emo:'🎯',items:[
     {n:'Apollo.io',d:'Prospect research and contact finding. 50 export credits/month free. Use for Quarks BD prospecting right now. Cite it in interviews when describing AI-native outbound.',u:'https://app.apollo.io',c:'Free tier',p:'START NOW'},
     {n:'Hunter.io',d:'Email finding and verification. 25 searches/month free. For Quarks outreach where LinkedIn is not the right channel.',u:'https://hunter.io',c:'Free tier',p:'START NOW'},
+    {n:"Make.com",d:"CORE SIX. Multi-step automation across apps and AI models. Use it for lead routing, content workflows and reporting.",u:"https://make.com",c:"Free tier",p:"MONTH 2"},
+    {n:"Google Ads · Performance Max",d:"AI-run campaigns across Google channels. Use it only after conversion tracking works, because it learns from that data.",u:"https://ads.google.com",c:"Ad spend",p:"MONTH 2"},
     {n:'Loom',d:'Record screen walkthroughs of every dashboard and automation you build. 3-minute Loom > 20 screenshots in an interview.',u:'https://loom.com',c:'Free tier',p:'WEEK 1'},
     {n:'Zapier',d:'Simple single-step automations for immediate Quarks use. Form submission → Sheets row → email notification. Use while learning Make.com.',u:'https://zapier.com',c:'Free tier',p:'MONTH 2'},
-    {n:'Clay',d:'AI-native data enrichment. Hiring managers at Adobe and SAP mention it by name. Use for Quarks BD prospecting.',u:'https://clay.com',c:'Free trial',p:'MONTH 2'},
+    {n:'Clay',d:'CORE SIX. AI-native data enrichment. Hiring managers at Adobe and SAP mention it by name. Use for Quarks BD prospecting.',u:'https://clay.com',c:'Free trial',p:'MONTH 2'},
     {n:'LinkedIn Sales Navigator',d:'Run free trial when building prospect lists for Quarks BD or job search outreach. Don\'t pay until you have a specific campaign to run.',u:'https://linkedin.com/sales/products',c:'Free trial',p:'MONTH 9'},
   ]},
   {cat:'Career & Personal Brand',col:'#E8C547',emo:'🚀',items:[
@@ -381,6 +417,34 @@ const TOOLS=[
     {n:'Calendly',d:'Scheduling for informational calls and interviews. Eliminates email ping-pong when people want to connect.',u:'https://calendly.com',c:'Free',p:'MONTH 9'},
   ]},
 ];
+
+/* ── GAP SPRINT DATA ── */
+const SPRINT=[{"id": "sp-li-fund", "name": "LinkedIn Advertising Fundamentals", "brand": "LinkedIn Marketing Academy", "hrs": 2.5, "gap": "PAID ADS", "tc": "#E8C547", "teaches": "Campaign Manager · Targeting · Objectives · Optimisation", "why": "The main paid channel for B2B. You already started this path, so finish it first.", "res": [{"l": "Course path", "u": "https://training.marketing.linkedin.com/path/advertising-fundamentals"}, {"l": "Certification exam", "u": "https://training.marketing.linkedin.com/path/advertising-fundamentals/advertising-fundamentals-exam"}]},
+  {"id": "sp-g-search", "name": "Google Ads Search", "brand": "Google Skillshop", "hrs": 3.5, "gap": "PAID ADS", "tc": "#E8C547", "teaches": "Keywords · Match types · Bidding · Ad copy", "why": "Reaches people already searching for what you sell.", "res": [{"l": "Google Ads training", "u": "https://support.google.com/google-ads/answer/7539883"}, {"l": "About the certifications", "u": "https://support.google.com/skillshop/answer/14746215"}]},
+  {"id": "sp-g-measure", "name": "Google Ads Measurement", "brand": "Google Skillshop", "hrs": 2.5, "gap": "MEASUREMENT", "tc": "#60A5FA", "teaches": "Conversion tracking · Attribution · Acting on data", "why": "Your weakest layer. Launch campaign 1 as soon as this is done.", "res": [{"l": "Google Ads training", "u": "https://support.google.com/google-ads/answer/7539883"}, {"l": "GA4 demo account", "u": "https://support.google.com/analytics/answer/6367342"}]},
+  {"id": "sp-li-measure", "name": "LinkedIn Marketing Measurement", "brand": "LinkedIn Marketing Academy", "hrs": 2.5, "gap": "MEASUREMENT", "tc": "#60A5FA", "teaches": "Campaign metrics · Reporting · Lead quality", "why": "Connects LinkedIn spend to leads that sales will accept.", "res": [{"l": "Certification paths", "u": "https://training.marketing.linkedin.com/page/certifications"}, {"l": "Course catalogue", "u": "https://training.marketing.linkedin.com/page/catalog"}]},
+  {"id": "sp-meta", "name": "Meta Blueprint (free courses only)", "brand": "Meta", "hrs": 3.5, "gap": "PAID ADS · B2C", "tc": "#E8C547", "teaches": "Audiences · Placements · Creative · Pixel and Conversions API", "why": "Main entry point to B2C ads. Skip the paid exam.", "res": [{"l": "Free courses", "u": "https://www.facebook.com/business/learn"}, {"l": "Official study guide", "u": "https://www.facebookblueprint.com/student/activity/291115-1"}]},
+  {"id": "sp-pmax", "name": "AI-Powered Performance Ads (Performance Max)", "brand": "Google Skillshop", "hrs": 1.5, "gap": "PAID ADS", "tc": "#E8C547", "teaches": "Performance Max · Smart bidding · Asset groups", "why": "Comes after Search and Measurement because it depends on good conversion data.", "res": [{"l": "Google Ads training", "u": "https://support.google.com/google-ads/answer/7539883"}, {"l": "Certification list", "u": "https://support.google.com/partners/answer/3154326"}]},
+  {"id": "sp-email", "name": "HubSpot Email Marketing", "brand": "HubSpot Academy", "hrs": 4, "gap": "EMAIL", "tc": "#34D399", "teaches": "Strategy · Segmentation · Deliverability · A/B testing", "why": "Covers the part of email that decides whether anyone sees your copy: reaching the inbox.", "res": [{"l": "Course", "u": "https://academy.hubspot.com/courses/email-marketing"}, {"l": "Email Marketing Software course", "u": "https://academy.hubspot.com/courses/email-marketing-software"}]},
+  {"id": "sp-runway", "name": "Runway: Creative Training, then AI for Advertising", "brand": "Runway Academy", "hrs": 3.5, "gap": "AI CREATIVE", "tc": "#F97316", "teaches": "Prompting · AI images · AI video · Ad production", "why": "Builds a repeatable way to make ad visuals and product scenes.", "res": [{"l": "1. Creative Training", "u": "https://academy.runwayml.com/course/creative-training"}, {"l": "2. AI for Advertising", "u": "https://academy.runwayml.com/course/ai-advertising"}]},
+  {"id": "sp-heygen", "name": "HeyGen Academy", "brand": "HeyGen", "hrs": 2, "gap": "AI CREATIVE", "tc": "#F97316", "teaches": "Avatars · Voices · Scripts · Templates", "why": "For presenter videos without a shoot.", "res": [{"l": "HeyGen 101", "u": "https://www.heygen.com/en-in/academy/heygen-101-for-general-user/welcome-to-academy"}, {"l": "Tutorial hub", "u": "https://community.heygen.com/en/public/resources/heygen-academy-your-hub-for-in-depth-video-tutorials"}]},
+  {"id": "sp-tech-seo", "name": "Technical SEO with Bastian Grimm", "brand": "Semrush Academy", "hrs": 3, "gap": "TECHNICAL SEO", "tc": "#A78BFA", "teaches": "Crawling · Indexing · Response codes · International SEO", "why": "Your SEO strategy is strong and the technical layer is weak. Add the 1-hour AI search course straight after.", "res": [{"l": "Course", "u": "https://www.semrush.com/academy/courses/technical-seo-course-with-bastian-grimm"}, {"l": "Technical SEO and AI Search (1 hr)", "u": "https://www.semrush.com/academy/courses/techincal-seo-and-ai-search-essentials-with-semrush/"}, {"l": "Screaming Frog", "u": "https://www.screamingfrog.co.uk/seo-spider/"}]},
+  {"id": "sp-klaviyo", "name": "Retain Customers Long Term", "brand": "Klaviyo Academy", "hrs": 1.5, "gap": "B2C RETENTION", "tc": "#C084FC", "teaches": "Retention audiences · Content calendar · Automations", "why": "B2C profit depends on repeat customers, which no other course here covers.", "res": [{"l": "Course", "u": "https://academy.klaviyo.com/en-us/courses/retain-customers-long-term"}, {"l": "Klaviyo Academy", "u": "https://academy.klaviyo.com/"}]}];
+
+const CAMPAIGNS=[{"stage": "Stage 1 · Learn", "when": "Sprint weeks 1 to 12", "col": "#E8C547", "items": [{"id": "cmp-01", "n": "Small paid lead campaign", "type": "B2B", "start": "After course 3", "d": "LinkedIn or Google Search. One offer, one audience, one landing page, with working conversion tracking.", "done": "You can state the cost per qualified lead."},
+  {"id": "cmp-02", "n": "Spend-to-lead dashboard", "type": "Measurement", "start": "After course 4", "d": "UTM rules, GA4 conversions and a Looker Studio view that joins ad spend to leads.", "done": "Every new lead traces back to a source."},
+  {"id": "cmp-03", "n": "Five-email nurture sequence", "type": "B2B", "start": "After course 7", "d": "Authenticate the domain (SPF, DKIM, DMARC), segment the list, then write and send five emails.", "done": "Inbox placement is checked and reply rate is logged."},
+  {"id": "cmp-04", "n": "AI creative test", "type": "B2B", "start": "After course 9", "d": "One avatar video, one product video and 10 ad variants. Test at least two variants live.", "done": "You know which variant won, by how much, and what it cost to make."},
+  {"id": "cmp-05", "n": "Technical SEO fix sprint", "type": "SEO", "start": "After course 10", "d": "Run a full Screaming Frog audit, rank issues by impact and ship the top fixes.", "done": "Fixes are live and Search Console shows before and after."},
+  {"id": "cmp-06", "n": "B2C signup campaign", "type": "B2C", "start": "After course 11", "d": "Small Meta or Google campaign for a consumer side project, from ad to signup.", "done": "You can state the cost per signup."}]},
+  {"stage": "Stage 2 · Connect", "when": "Months 4 to 9 after sprint start", "col": "#3ECFCF", "items": [{"id": "cmp-07", "n": "Solo end-to-end campaign", "type": "B2B", "start": "First in stage 2", "d": "One message carried through brief, deck, one-pager, case study, landing page, ads, email, social and dashboard. You make every piece.", "done": "Total hours, cost and qualified leads are on one page."},
+  {"id": "cmp-08", "n": "Account-based campaign", "type": "B2B", "start": "Needs tool v0", "d": "25 named accounts, researched in Clay and written to with your AI-GTM Intelligence Tool. A human checks every message.", "done": "Meetings booked and account reply rate are logged."},
+  {"id": "cmp-09", "n": "Webinar or event campaign", "type": "B2B", "start": "Any time", "d": "Invitations, reminders, the event, follow-up within 48 hours and repurposed clips.", "done": "Registrations, attendance and meetings are compared."},
+  {"id": "cmp-10", "n": "SEO and AI search topic cluster", "type": "SEO", "start": "After campaign 5", "d": "One main page and seven supporting pages on a topic buyers search for. Repurpose each into social posts.", "done": "90 days of rankings, AI citations and leads are recorded."},
+  {"id": "cmp-11", "n": "B2C retention programme", "type": "B2C", "start": "After campaign 6", "d": "Welcome, activation and win-back flows for the people who signed up in campaign 6. Opted-in contacts only.", "done": "Repeat use is measured against a group that got no messages."}]},
+  {"stage": "Stage 3 · Prove", "when": "Months 10 to 24 after sprint start", "col": "#E85D47", "items": [{"id": "cmp-12", "n": "90-day multi-channel programme", "type": "B2B", "start": "Needs steady budget", "d": "Run at least two paid channels plus email. Move budget every two weeks based on qualified leads.", "done": "A holdout test shows what the ads added beyond normal demand."},
+  {"id": "cmp-13", "n": "Agent-run campaign", "type": "AI systems", "start": "Needs tool v1", "d": "An agent handles research, drafts, checks and reporting. You approve anything before it goes out.", "done": "Hours saved and error rate are compared with campaign 7."},
+  {"id": "cmp-14", "n": "Full product launch", "type": "B2B or B2C", "start": "Final proof", "d": "Positioning, pricing page, launch content, paid, email, sales kit and a 60-day follow-up.", "done": "Pipeline or revenue is attributed, and you can defend the numbers."}]}];
 
 /* ── HELPERS ── */
 const priCol=p=>p==='START NOW'?'var(--red)':p==='WEEK 1'?'var(--gold)':p==='OPTIONAL'?'var(--mut)':'var(--teal)';
@@ -423,6 +487,55 @@ function renderCreds(){
 function toggleCred(i){
   const b=document.getElementById('cb-'+i);
   b&&b.classList.toggle('open');
+}
+
+/* ── RENDER GAP SPRINT ── */
+function renderSprint(){
+  const el=document.getElementById('sprint-container');
+  const ce=document.getElementById('campaigns-container');
+  if(!el||!ce)return;
+  const open=new Set([...el.querySelectorAll('.cred-body.open')].map(b=>b.id));
+  el.innerHTML=SPRINT.map((c,i)=>{
+    const d=S[c.id];
+    return`<div class="cred${d?' done':''}">
+      <div class="cred-hdr" onclick="document.getElementById('sb-${i}').classList.toggle('open')">
+        <div style="flex:1;min-width:0">
+          <div style="display:flex;gap:7px;align-items:center;flex-wrap:wrap;margin-bottom:5px">
+            <span style="font-size:11px;color:var(--mut);font-family:monospace">${i+1}</span>
+            <span class="tag-pill" style="background:${c.tc}20;color:${c.tc}">${c.gap}</span>
+          </div>
+          <div style="font-size:14px;color:${d?'var(--mut)':'var(--txt)'}">${c.name}</div>
+          <div style="font-size:11px;color:var(--mut)">${c.brand}</div>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:flex-end;gap:5px;flex-shrink:0">
+          <div style="font-size:12px;color:var(--teal);font-family:monospace">Free · ${c.hrs} hrs</div>
+          <button class="done-btn${d?' on':''}" onclick="event.stopPropagation();toggle('${c.id}')">${d?'✓ Done':'Mark done'}</button>
+        </div>
+      </div>
+      <div class="cred-body${open.has('sb-'+i)?' open':''}" id="sb-${i}">
+        <div style="padding-top:13px;display:grid;gap:12px">
+          <div><div class="slbl">WHAT YOU'LL LEARN</div><div style="font-size:12px;color:var(--mut);font-family:monospace;line-height:1.6">${c.teaches}</div></div>
+          <div><div class="slbl">WHY IT MATTERS</div><div style="font-size:13px;color:var(--mut);line-height:1.6">${c.why}</div></div>
+          <div><div class="slbl">RESOURCES & LINKS</div><div class="res-links">${c.res.map(r=>`<a href="${r.u}" target="_blank" rel="noopener noreferrer" class="rlink">${r.l} ↗</a>`).join('')}</div></div>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+  let n=0;
+  ce.innerHTML=CAMPAIGNS.map(g=>`<div style="margin-bottom:22px">
+    <div style="margin-bottom:10px"><div style="font-size:15px;color:${g.col}">${g.stage}</div><div style="font-size:11px;color:var(--mut);font-family:monospace">${g.when}</div></div>
+    ${g.items.map(c=>{n++;const d=S[c.id];return`<div class="tool-card" style="border-left:3px solid ${d?'var(--grn)':g.col}">
+      <div class="tool-top">
+        <div style="flex:1;min-width:0"><div style="font-size:14px;color:${d?'var(--mut)':'var(--txt)'};margin-bottom:3px">${n}. ${c.n}</div><div style="font-size:10px;color:${g.col};font-family:monospace">${c.type} · ${c.start}</div></div>
+        <button class="done-btn${d?' on':''}" onclick="toggle('${c.id}')">${d?'✓ Done':'Mark done'}</button>
+      </div>
+      <div style="font-size:13px;color:var(--mut);line-height:1.6;margin-bottom:6px">${c.d}</div>
+      <div style="font-size:12px;color:var(--txt);line-height:1.6"><span style="color:var(--grn);font-family:monospace;font-size:10px">DONE WHEN</span> ${c.done}</div>
+    </div>`;}).join('')}
+  </div>`).join('');
+  const all=CAMPAIGNS.flatMap(g=>g.items);
+  document.getElementById('sp-count').textContent=SPRINT.filter(c=>S[c.id]).length+'/'+SPRINT.length;
+  document.getElementById('cmp-count').textContent=all.filter(c=>S[c.id]).length+'/'+all.length;
 }
 
 /* ── RENDER MONTHS ── */
@@ -507,6 +620,7 @@ function refresh(){
   // re-render dynamic sections
   renderCreds();
   renderMonths();
+  renderSprint();
   // update counts
   const cd=CREDS.filter(c=>S[c.id]).length;
   const md=MONTHS.filter(m=>S['win-'+m.id]).length;
